@@ -1,0 +1,5 @@
+data/
+manifest.json
+build/
+.pixi/
+__pycache__/

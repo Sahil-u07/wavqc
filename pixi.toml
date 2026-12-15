@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Sahil Lenka <76817449+Sahil-u07@users.noreply.github.com>"]
+channels = ["https://conda.modular.com/max", "conda-forge"]
+name = "wavqc"
+platforms = ["linux-64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+test-wav = "mojo run -I src tests/test_wav.mojo"
+test-qc = "mojo run -I src tests/test_qc.mojo"
+test = { depends-on = ["test-wav", "test-qc"] }
+qc = "mojo run -I src qc_file.mojo"
+bench = "mojo run -I src bench/bench.mojo"
+
+[dependencies]
+mojo = ">=0.26.2.0,<0.27"
+python = ">=3.11,<3.14"
+numpy = ">=2.0"
