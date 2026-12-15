@@ -77,7 +77,7 @@ If an expected checksum is given and doesn't match, the run stops without writin
 
 ## Benchmark
 
-`bench/bench.mojo` runs the same QC in Mojo and NumPy on the same file, stops if any window differs, then reports the best of 5 runs. The NumPy side in `bench/ref.py` is the fastest of three versions I tried (int64 cast, float64 with einsum, int32 with einsum), so Mojo isn't racing a slow baseline.
+`bench/bench.mojo` runs the same QC in Mojo and NumPy on the same file, stops if any window differs, then reports the best of 5 runs. The NumPy side in `bench/ref.py` is the fastest of the three versions I tried (int64 cast, float64 with einsum, int32 with einsum).
 
 Results on `120924_110000_AU_BS02.wav`:
 
@@ -88,7 +88,7 @@ Results on `120924_110000_AU_BS02.wav`:
 
 Measured on my Windows laptop under WSL2 Ubuntu with Mojo 0.26.2, warm runs. The first cold read of the file took 92 ms.
 
-One thing I found along the way: reading the file with `read_bytes()` was slower than NumPy until I passed the file size up front. Without the size, the buffer keeps growing as it reads, and the read took about 7x longer.
+Reading the file with `read_bytes()` was slower than NumPy at first. Without a size, the buffer keeps growing as it reads; passing the file size up front made the read about 7x faster.
 
 ## Code
 
