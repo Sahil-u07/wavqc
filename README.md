@@ -40,14 +40,16 @@ The last window can be shorter than a second. These thresholds are starting poin
 
 `bench/bench.mojo` runs the same QC in Mojo and NumPy on the same file, checks that every window matches, then reports the best of 5 runs. The NumPy version is the fastest of three I tried (see `bench/ref.py`).
 
-Results on the real Bering Strait file:
+Results on `120924_110000_AU_BS02.wav` (Bering Strait A2W, 16,384 Hz, 9,830,400 samples, 600 windows), best of 5, all windows matching:
 
 | | Mojo | NumPy |
 |---|---|---|
-| Read | [fill in] | [fill in] |
-| QC | [fill in] | [fill in] |
+| Read | 2.9 ms | 3.7 ms (`wave` + `frombuffer`) |
+| QC | 4.0 ms | 40.2 ms |
 
-Machine: [fill in CPU]. On a synthetic file of the same size (9.8M samples) on a 2-core Xeon, QC took about 2 to 3 ms in Mojo and 40 to 50 ms in NumPy.
+Machine: my Windows laptop under WSL2 Ubuntu, Mojo 0.26.2. The first, cold read of the file took 92 ms; the table uses warm runs for both.
+
+This recording is clean: no window was flagged. The flags are tested on synthetic data (`tests/test_qc.mojo`, and a 10-minute file with planted silence, DC offset and clipping, where exactly those 3 windows were flagged).
 
 ## Testing
 
