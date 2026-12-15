@@ -120,4 +120,4 @@ Sample recording: `120924_110000_AU_BS02.wav` from "Passive acoustic data from A
 
 ## AI use
 
-Moderate. I used Claude to help write and debug the code and to search the Arctic Data Center catalog. I reviewed and can explain all of it.
+Light-to-moderate assistance for research and understanding.
